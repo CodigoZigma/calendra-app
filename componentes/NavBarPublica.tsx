@@ -1,0 +1,44 @@
+import Link from "next/link";
+import Image from "next/image";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { Button } from "@/componentes/ui/button";
+
+const NavBarPublica = () => {
+  return (
+    <nav className="flex justify-between items-center fixed z-50 w-full h-28 bg-gray-300 px-10 gap-4 shadow-2xl">
+      {/* Logo */}
+      <Link
+        href="/ingreso"
+        className="flex items-center gap-1 hover:scale-150 duration-500 "
+      >
+        <Image
+          src="/assets/logo.svg"
+          width={60}
+          height={60}
+          alt="calendra logo"
+        />
+      </Link>
+
+      {/* Nav Links */}
+      <section className="sticky top-0 flex justify-between  ">
+        <div className="flex flex-1 max-sm:gap-0 sm:gap-6">
+          <SignInButton>
+            <Button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 border border-blue-700 cursor-pointer hover:scale-150 duration-500 rounded-2xl shadow-2xl">
+              Ingreso
+            </Button>
+          </SignInButton>
+          <SignUpButton>
+            <Button
+              className="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 cursor-pointer hover:scale-150 duration-500 rounded-2xl shadow-2xl"
+              variant={"outline"}
+            >
+              Registro
+            </Button>
+          </SignUpButton>
+        </div>
+      </section>
+    </nav>
+  );
+};
+
+export default NavBarPublica;
